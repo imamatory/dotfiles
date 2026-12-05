@@ -53,8 +53,12 @@ for pkg in coreutils findutils gnu-sed gnu-tar grep gawk; do
 done
 unset pkg
 
-# SSH keys come from the macOS keychain on first use (UseKeychain and
-# AddKeysToAgent in files/ssh_config), so no ssh-add at startup.
+# Load SSH keys from the macOS keychain into the agent (empty after reboot).
+# Don't drop this for startup speed: c5cab9f did, relying on
+# UseKeychain/AddKeysToAgent in files/ssh_config, but only ssh reads those.
+# git signs commits with ssh-keygen, so the signing key was never loaded and
+# commits failed after a reboot. Runs in the background to keep startup fast.
+[[ $OSTYPE == darwin* ]] && ssh-add --apple-load-keychain &>/dev/null &!
 
 # Ctrl-R: atuin history search (overrides fzf's). Up arrow stays zsh's own.
 (( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
