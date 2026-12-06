@@ -18,6 +18,7 @@ SAVEHIST=100000
 # SHARE_HISTORY: panes write and read history as commands run, not on exit.
 # zsh-autosuggestions reads this history; atuin keeps its own (Ctrl-R).
 setopt EXTENDED_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS SHARE_HISTORY
+setopt NO_BANG_HIST
 
 # OMZ tmux plugin: keep the TERM that tmux sets.
 export ZSH_TMUX_FIXTERM=false
