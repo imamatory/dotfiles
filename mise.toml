@@ -8,7 +8,7 @@ python = "3.14"
 rust = "latest"
 "github:alltuner/mise-completions-sync" = "latest"  # generates zsh completions for the tools
 lsd = "latest"
-"npm:@owloops/claude-powerline" = "1.32.8"  # Claude Code statusline; pinned, bump via `mise outdated --bump`
+"npm:@owloops/claude-powerline" = "1.34.0"  # Claude Code statusline; pinned, bump via `mise outdated --bump`
 aube = { version = "latest", workflow = ["release-plz.yml@refs/heads/main", "release.yml@refs/heads/main"] }
 
 [bootstrap.packages]
@@ -50,7 +50,8 @@ aube = { version = "latest", workflow = ["release-plz.yml@refs/heads/main", "rel
 "brew:opencode" = "latest"
 "brew:kubeseal" = "latest"
 "brew:libpq" = "latest"         # psql
-"brew-cask:ghostty" = "latest"
+"brew:rex" = "latest"
+"brew-cask:codex" = "latest"
 "brew-cask:zed" = "latest"
 "brew-cask:1password-cli" = "latest"
 "brew-cask:beekeeper-studio" = "latest"
@@ -147,9 +148,30 @@ run = [
 "~/.ssh/config" = "files/ssh_config"
 "~/.config/nvim" = "nvim"
 
+[settings]
+trusted_config_paths = ["/Users/im-rbc/projects/rbc/companies-backend/.agents/worktrees"]
+
 [bootstrap.repos]
 "~/.tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm" }
 "~/.config/alacritty/catppuccin" = { url = "https://github.com/catppuccin/alacritty.git" }
+
+# Claude Code keeps user-scope MCP servers in ~/.claude.json next to its own state,
+# so the file can't be symlinked. This re-adds every server from files/claude/mcp.json
+# (remove + add-json, safe to repeat). Work servers come from a private team repo, not here.
+[tasks.mcp]
+description = "register Claude Code MCP servers from files/claude/mcp.json"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+# config_root is ~/.config/mise (the symlink), so resolve the repo from the link target.
+cd "$(dirname "$(realpath ~/.config/mise/config.toml)")"
+jq -c 'to_entries[]' files/claude/mcp.json | while read -r entry; do
+  name=$(jq -r .key <<<"$entry")
+  json=$(jq -c --arg home "$HOME" '.value | walk(if type == "string" then gsub("\\$HOME"; $home) else . end)' <<<"$entry")
+  claude mcp remove -s user "$name" >/dev/null 2>&1 || true
+  claude mcp add-json -s user "$name" "$json"
+done
+'''
 
 [bootstrap.user]
 login_shell = "zsh"

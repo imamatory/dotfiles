@@ -14,6 +14,10 @@ dotfiles:
 skills:
 	npx --yes skills add $(CURDIR)/.claude/skills -g -a claude-code -y -s '*'
 
+# Registers Claude Code MCP servers (files/claude/mcp.json).
+mcp:
+	mise run mcp
+
 homebrew:
 	curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh | sudo -u $$USER bash
 	echo 'eval "$$(/opt/homebrew/bin/brew shellenv)"' >> /Users/`whoami`/.zprofile

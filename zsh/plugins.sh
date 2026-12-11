@@ -18,14 +18,6 @@ zi light-mode for \
   OMZP::bgnotify \
   MichaelAquilina/zsh-you-should-use
 
-# fzf-tab draws the completion menu with fzf, so zsh's own menu is off.
-zstyle ':completion:*' menu no
-zstyle ':completion:*:descriptions' format '[%d]'
-zstyle ':completion:*:git-checkout:*' sort false
-zstyle ':fzf-tab:*' use-fzf-default-opts yes
-zstyle ':fzf-tab:*' switch-group '<' '>'
-zstyle ':fzf-tab:complete:(cd|z):*' fzf-preview 'lsd -1 --color=always $realpath'
-
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 # Completions that need compdef/complete, so they must run after compinit.
@@ -41,14 +33,11 @@ _zsh_after_compinit() {
 
 # Turbo: loads right after the first prompt, in this order.
 # - compinit runs once, here: every fpath entry must be added before it (zshrc).
-# - fzf-tab needs compinit first and must load before the plugins that wrap
-#   widgets (fast-syntax-highlighting, autosuggestions).
 # - Bind autosuggest keys in atload: a bindkey to a widget that does not exist
 #   yet makes fast-syntax-highlighting warn "unhandled ZLE widget".
 zi wait lucid light-mode for \
   atinit"zicompinit; zicdreplay; _zsh_after_compinit" \
-      Aloxaf/fzf-tab \
-  zdharma-continuum/fast-syntax-highlighting \
+      zdharma-continuum/fast-syntax-highlighting \
   atload"_zsh_autosuggest_start; bindkey '^[^ ' autosuggest-execute; bindkey '^ ' autosuggest-accept" \
       zsh-users/zsh-autosuggestions \
   blockf atpull'zinit creinstall -q .' \

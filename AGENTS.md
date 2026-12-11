@@ -51,6 +51,10 @@ nvim/            — Neovim (LazyVim) config, symlinked to ~/.config/nvim
 - `mise run upgrade` updates everything: mise tools, brew, zinit plugins (`zinit update --all`).
 - Apply with `make mac` (`mise bootstrap --only packages,files,tools,macos-defaults,repos,dotfiles,user,task`, which also applies `[bootstrap.macos.*]` — replaces the old `mac-settings` target); preview with `--dry-run`, check with `mise bootstrap macos defaults status`; restart the Dock with `killall Dock`. Use canonical brew names (`kubernetes-cli`, `pkgconf`).
 
+## MCP servers
+
+- Claude Code user-scope MCP servers: `files/claude/mcp.json` (public, no secrets), applied by `make mcp`. Work MCP servers and their secrets live in a private team repo; never add them, their hosts or wrappers here.
+
 ## CLI tools for agents
 
 Installed via `[bootstrap.packages]`; prefer them over slower defaults: `rg` (search), `fd` (find files), `ast-grep`/`sg` (structural search and rewrites), `jq`/`yq` (JSON/YAML), `gh`/`glab` (GitHub/GitLab), `shellcheck`/`shfmt` (lint and format sh/bash scripts only, they do not support zsh; for zsh files like `files/zshrc_common` and `zsh/*.sh` use `zsh -n <file>` to check syntax), `hyperfine` (benchmarks, e.g. zsh startup).

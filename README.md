@@ -25,3 +25,7 @@ They land in `~/.agents/skills` (symlinked from `~/.claude/skills`). The global 
 Update flow: change the folder and lock here (`npx skills add <package> -a claude-code -y -s <name>` or `npx skills update -p`), review the `SKILL.md` diff (the hash says nothing about behaviour), commit, then reinstall globally with the command above. Do not use `skills experimental_install`: it restores from GitHub into the project's `.agents/skills` and ignores `-g`.
 
 Methodology skills (grilling, tdd, diagnosing-bugs, research...) suit global install; skills that write repo artifacts (`pr`, `to-spec`, `triage`...) should follow each repo's own formats. In foreign repos never commit skills; use `.git/info/exclude`.
+
+### MCP servers (Claude Code)
+
+`files/claude/mcp.json` lists public, secret-free user-scope servers; `make mcp` (= `mise run mcp`) registers them with `claude mcp add-json -s user` (safe to repeat). `~/.claude.json` itself is not tracked: Claude Code keeps its own state there. Work servers are installed from a private team repo and are not mentioned here.
