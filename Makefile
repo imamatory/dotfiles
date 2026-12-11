@@ -14,7 +14,7 @@ dotfiles:
 skills:
 	npx --yes skills add $(CURDIR)/.claude/skills -g -a claude-code -y -s '*'
 
-# Registers Claude Code MCP servers (files/claude/mcp.json).
+# Registers MCP servers for Claude Code and Codex.
 mcp:
 	mise run mcp
 

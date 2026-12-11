@@ -26,6 +26,6 @@ Update flow: change the folder and lock here (`npx skills add <package> -a claud
 
 Methodology skills (grilling, tdd, diagnosing-bugs, research...) suit global install; skills that write repo artifacts (`pr`, `to-spec`, `triage`...) should follow each repo's own formats. In foreign repos never commit skills; use `.git/info/exclude`.
 
-### MCP servers (Claude Code)
+### MCP servers
 
-`files/claude/mcp.json` lists public, secret-free user-scope servers; `make mcp` (= `mise run mcp`) registers them with `claude mcp add-json -s user` (safe to repeat). `~/.claude.json` itself is not tracked: Claude Code keeps its own state there. Work servers are installed from a private team repo and are not mentioned here.
+`files/claude/mcp.json` lists public, secret-free user-scope servers for Claude Code. The `mcp:codex` task in `mise.toml` registers Chrome DevTools in Codex during `mise bootstrap` (also run by `make mac`). Run `make mcp` (or `mise run mcp`) to register the servers in Claude Code and refresh Chrome DevTools in Codex. Work servers are installed from a private team repo.

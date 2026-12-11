@@ -159,7 +159,8 @@ trusted_config_paths = ["/Users/im-rbc/projects/rbc/companies-backend/.agents/wo
 # so the file can't be symlinked. This re-adds every server from files/claude/mcp.json
 # (remove + add-json, safe to repeat). Work servers come from a private team repo, not here.
 [tasks.mcp]
-description = "register Claude Code MCP servers from files/claude/mcp.json"
+description = "register MCP servers for Claude Code and Codex"
+depends = ["mcp:codex"]
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
@@ -173,12 +174,17 @@ jq -c 'to_entries[]' files/claude/mcp.json | while read -r entry; do
 done
 '''
 
+[tasks."mcp:codex"]
+description = "register Chrome DevTools MCP in Codex"
+run = "codex mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest"
+
 [bootstrap.user]
 login_shell = "zsh"
 
 # Runs on every `mise bootstrap`, so it must be safe to repeat (curl overwrites).
 [tasks.bootstrap]
 description = "download catppuccin themes for gitui and k9s"
+depends = ["mcp:codex"]
 run = [
   "mkdir -p ~/.config/gitui ~/.config/k9s",
   "curl -fsSL https://raw.githubusercontent.com/catppuccin/gitui/main/themes/catppuccin-frappe.ron -o ~/.config/gitui/theme.ron",
